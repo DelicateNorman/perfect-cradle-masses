@@ -1,0 +1,25 @@
+pair invariants, collision updates and boundary identities verified
+2 (1, 0)
+3 (1, 0)
+4 (1, 0)
+5 (1, 0)
+6 (28, 12)
+7 (82, 15)
+nine-particle necessary test maximum 0.9627659354652294
+3 particles 4 collisions, exact transfer
+5 particles 8 collisions, exact transfer
+7 particles 12 collisions, exact transfer
+9 particles 16 collisions, exact transfer
+11 particles 20 collisions, exact transfer
+13 particles 24 collisions, exact transfer
+17 particles 32 collisions, exact transfer
+25 particles 48 collisions, exact transfer
+63 invalid, near-miss or insufficient trials rejected
+3 particles, minimum mass 0.2360679775 last time 3.618033989
+5 particles, minimum mass 0.286208264216 last time 6.487126378
+7 particles, minimum mass 0.305407289332 last time 10.55051615
+9 particles, minimum mass 0.314830548637 last time 15.89101312
+11 particles, minimum mass 0.320163457077 last time 22.5760821
+13 particles, minimum mass 0.323477574565 last time 30.66391439
+17 particles, minimum mass 0.327216069397 last time 51.24915707
+25 particles, minimum mass 0.330314551046 last time 111.234856

@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Perfect transfer by hard collisions},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}MECHANICS \quad / \quad ELASTIC COLLISIONS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\sech}{\operatorname{sech}}
+{\Huge\bfseries\color{ink}Perfect transfer by hard collisions\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{How close to equal masses can a nontrivial Newton's cradle be?}
+One particle of mass one hits a line of stationary particles. Only binary elastic collisions occur. Can the final particle of mass one emerge with the entire incoming velocity, leaving every other particle at rest, when all intermediate masses are strictly between $1/3$ and one?
+
+For three particles, isolated perfect-transfer mass ratios are known [1,2]. The largest nontrivial middle mass is $\sqrt5-2=0.236\ldots$. We find a family approaching $1/3$ from below, with no intervening unit masses. We ask whether $1/3$ is the supremum of the minimum interior mass over all such chains.
+
+Our proposed results for review include the following.
+\begin{itemize}
+\item In any perfect chain every mass is at most one, and an interior mass equal to one splits the transfer into separate perfect transfers.
+\item If each pair of neighbors collides at most twice, we determine all possible mass lists and prove they are realizable. This gives the family approaching $1/3$.
+\item With arbitrary collision counts, a bound on first and last impulses rules out any improvement using eight or fewer particles. A separate bound proves optimality of geometric grading for unequal endpoints when maximizing transmitted energy.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{paths.png}
+\end{center}
+Points in panel A mark actual contacts in a seven-particle example. Darker and lighter paths alternate by particle index. In panel B the horizontal dashed line is the proposed threshold. Gaps may be chosen independently.
+
+\page{1 \quad The physical question}
+Take $n+1$ point particles on the line, labeled $0,\ldots,n$ from left to right with positive gaps. Let $n\ge2$ and
+\[
+ m_0=m_n=1,\qquad 0<m_i<1\quad (0<i<n).
+\]
+They move freely with initial velocities $(1,0,\ldots,0)$. An impact on edge $i$ occurs when particles $i,i+1$ meet with incoming velocities $u>v$. Positions are continuous. For masses $a=m_i$, $b=m_{i+1}$ the velocities become
+\[
+ u'=u-J/a,\qquad v'=v+J/b,\qquad
+ J=\frac{2ab}{a+b}(u-v)>0.
+\]
+Thus $v'-u'=u-v$. Allow only isolated binary contacts, one pair at a time. A perfect transfer means reaching $(0,\ldots,0,1)$ after a finite number of impacts. The final particle then escapes and the other particles remain at rest. Positive-radius hard rods with initial free gaps give the same equations after subtracting the excluded separations from the position coordinates.
+
+Define
+\[
+ \Lambda=\sup\left\{\min_{1\le i<n}m_i:
+      \text{a perfect transfer is possible for some }n\text{ and some gaps}\right\}.
+\]
+Is $\Lambda=1/3$? Sections 5--8 give $\Lambda\ge1/3$. A disproof would be a single exact transfer with all intermediate masses in $(1/3,1)$.
+
+\subt{Why gaps and exactness matter}
+Kinetic energy and momentum allow the desired final state for any intermediate masses. A product of two-body collision matrices tests the velocity update but may fail to describe a real trajectory. The edge about to fire must have positive closing speed and meet before all other pairs. The gaps provide this freedom and these constraints. Section 8 arranges them explicitly. Section 9 gives an exact test including chronology.
+
+The question concerns the closeness of an unequal-mass relay to the ordinary equal-mass cradle. No robustness to errors in mass, loss or timing is imposed. The units fix the incoming momentum and twice the incoming kinetic energy to one.
+
+\page{2 \quad Impulse bookkeeping}
+For now allow arbitrary positive masses with $m_0=1$. Observe the motion just after any finite sequence of impacts. Write $J_i$ for the sum of the impulses received across edge $i-1$ by the particles $i,\ldots,n$, with $J_0=1$, $J_{n+1}=0$. Put $E_i=\sum_{j=i}^n m_j v_j^2$. Then
+\[
+ m_i v_i=J_i-J_{i+1},\qquad
+ E_i\le J_i^2/m_i .
+\]
+For the inequality at $i>0$, only impacts on edge $i-1$ change $E_i$. If the impulse is $b$ and the cumulative input and output of particle $i$ immediately beforehand are $A$ and $B$, the change in $m_i E_i$ is
+\[
+ 2(A-B)b+b^2=(A+b)^2-A^2-2Bb .
+\]
+Summing gives the claimed estimate. For $i=0$ it is energy conservation.
+
+\subt{Unit masses split a perfect relay}
+Return to equal endpoints and perfect transfer. Every edge has total impulse one, and $E_i=1$ for all $i$. Thus $m_i\le1$. If an interior mass equals one, then $B=0$ at every input event to that particle. Its entire input arrives before it gives any output. At its last input its velocity is one, so every other velocity vanishes. The two parts of the chain therefore carry out consecutive perfect transfers. This explains the strict upper restriction on interior masses.
+
+For the rest of the note, except Section 3, use this strict restriction. Write $F_i,L_i$ for the first and last contacts on edge $i$. First contacts occur in increasing index order since particles to the right remain at rest until reached. Last contacts also occur in increasing index order by running the motion backward and reflecting the line. One can start the reversed motion after a short final coast so all gaps are positive.
+
+For $1\le i<n$ we must have $F_i<L_{i-1}$, using symbols also for contact times. Otherwise all inputs to $i$ precede its first output, giving $m_i=1$. Consequently every edge fires at least twice. In fact $F_j<F_{j+1}<L_j$ when $j<n-1$, and $F_{n-1}<L_{n-2}<L_{n-1}$.
+
+\page{3 \quad A different objective with unequal endpoints}
+Let $m_n=R>0$, still with $m_0=1$, and allow arbitrary positive interior masses. Section II of [3] derives a geometric optimum for a single left-to-right pass. We show that repeated contacts cannot improve the optimum when the total number of particles is fixed.
+
+Observe after the first contact with the final particle or at any later finite stage. Then $J_i,E_i>0$ for $0\le i\le n$, since $v_n$ is positive and nondecreasing from the first hit onward. Set
+\[
+ M_i=J_i^2/E_i,\qquad M_0=1,\qquad M_n=R .
+\]
+These effective masses satisfy $M_i\ge m_i$ by Section 2. Write $y=\sqrt{E_{i+1}/E_i}$ and $s=\sqrt{M_{i+1}/M_i}$. Then $J_{i+1}/J_i=sy$ and
+\[
+ 1-y^2=\frac{(J_i-J_{i+1})^2}{m_i E_i}
+ \ge(1-sy)^2,\qquad
+ y\le\frac{2s}{1+s^2}=\sech(\log s).
+\]
+The logs telescope and $\log\cosh$ is convex. Hence the energy fraction in the last particle satisfies
+\[
+ \boxed{\displaystyle R v_n^2\le
+ \sech^{2n}\left(\frac{\log R}{2n}\right).}
+\]
+
+The masses $m_i=R^{i/n}$ attain this bound. Put $a=2/(1+R^{1/n})$. The incoming front velocity at particle $i$ is $a^i$ and the residual left there is $(a-1)a^i$. These residuals are nondecreasing in $i$ because their consecutive differences are $(a-1)^2a^i$. They remain below the moving front, so the single pass is the true dynamics for positive gaps.
+
+When $R=1$ the estimate merely gives the full incoming energy. Equality then requires all $M_i=1$ but allows physical masses strictly smaller than one. Understanding the exact transfers in this degenerate case is the question of Section 1.
+
+\page{4 \quad Necessary inequalities for arbitrary contact counts}
+For edge $i$ let
+\[
+ p_i=\prod_{j=0}^{i}\frac{2m_{j+1}}{m_j+m_{j+1}},
+ \qquad
+ q_i=\prod_{j=i}^{n-1}\frac{2m_j}{m_j+m_{j+1}} .
+\]
+The impulse at $F_i$ is at least $p_i$. Indeed the newly reached right particle is stationary, and the momentum of the incoming particle can only have increased since it was first reached, because it has yet to give any output. Induction gives the stated product. Reflecting and reversing gives a lower bound $q_i$ at $L_i$. Since these contacts are distinct,
+\[
+ \boxed{p_i+q_i\le1\qquad(0\le i<n).}
+\]
+
+\subt{A length-dependent obstruction}
+Let $\mu=\min_{0<i<n}m_i$, $h=|\log\mu|/2$. At the first edge $q_0$ telescopes to $\prod_j\sech(\tfrac12\log(m_{j+1}/m_j))$ using equal endpoints. In log masses this product has concave logarithm, so a minimum on the box $\log\mu\le\log m_j\le0$ occurs at endpoints. At most $2\lfloor n/2\rfloor$ changes of level can occur. Since $1-p_0=(1-m_1)/(1+m_1)$, a necessary condition is
+\[
+ \sech^{2\lfloor n/2\rfloor}(h)\le \tanh h .
+\]
+At $\mu\ge1/3$ this already excludes $n\le5$.
+
+\subt{A small exact enumeration}
+For $n=6,7$ the full list of inequalities excludes $1/3\le m_i<1$. The script \texttt{small.py} starts with the closed box $[1/3,1]^{n-1}$ and bounds each product separately below. Its log is concave in log masses, being a sum of linear terms and negatives of log-sum-exponentials. Thus a minimum on each smaller box occurs at a vertex. For each choice of the current endpoint, keep the minimum prefix product ending there, and do the same from the other side. If the two lower bounds sum to more than one on some edge, discard the box. Otherwise bisect a longest interval in the original mass coordinates. At $n=6,7$ this takes 28 and 82 leaves with depths at most 12 and 15 respectively. This finite exclusion uses rational arithmetic.
+\page{5 \quad Classifying the shortest collision patterns}
+Suppose every edge fires at most twice in a perfect transfer. By Section 2 it fires exactly twice. We claim $n$ must be even, with a unique mass list. Define
+\[
+ \theta=\frac{\pi}{n+3},\quad K=1+\sec\theta,\quad d=K-2,\qquad
+ x_i=\tan\theta\,\tan\left(\frac{i\pi}{2}-\frac{(i+1)\theta}{2}\right).
+\]
+Then the masses are
+\[
+ \boxed{m_i=\frac1{K+x_i-x_{i+1}},\qquad 0\le i\le n .}
+\]
+They are symmetric under reversal. All interior masses are strictly below one. The minimum mass occurs next to either endpoint and equals
+\[
+ \frac{2\cos\theta-1}{2\cos\theta+1}\ \longrightarrow\ \frac13 .
+\]
+We will also prove physical realizability for each even $n$.
+
+\subt{Order of the contacts}
+The events on adjacent edges are ordered
+$F_i,F_{i+1},L_i,L_{i+1}$ by Section 2. The velocity calculation can therefore be done in the order
+\[
+ F_0,\quad (F_i,L_{i-1})_{i=1}^{n-1},\quad L_{n-1}.
+\]
+Indeed each edge sees the same order of events on either involved particle as in the physical sequence. Operations with disjoint pairs commute. This is only a calculation of velocities. In Section 8 we construct a trajectory with this particular order.
+
+After $F_0$ and then after each pair $F_i,L_{i-1}$, exactly two particles can be moving. Every particle strictly behind the pair has had its last contact and hence is stationary. The particles ahead of the pair have not been reached. Write the velocities at the start of step $i$, $1\le i\le n$, as $V_{i-1},u_i$ on particles $i-1,i$. For $i=n$ this is the state just before the last collision. Both velocities are positive, since $u_i$ is a speed transmitted into a stationary target and particle $i-1$ must still give a positive impulse and stop.
+
+\page{6 \quad A recurrence on the moving pair}
+Let $A=(1-m_1)/(1+m_1)$. At the first step $V_0=A$ and $u_1=1+A$. During step $i<n$, the first contact $F_i$ gives particle $i+1$ velocity $u_{i+1}$ and leaves $w_i=u_{i+1}-u_i$ on particle $i$ by reversal of relative velocity. The next contact $L_{i-1}$ stops particle $i-1$ and leaves
+\[
+ V_i=V_{i-1}-w_i,\qquad
+ V_i+u_{i+1}=V_{i-1}+u_i=K:=1+2A .
+\]
+For now set $d=K-2\in(-1,1)$ and $x_i=u_i-V_{i-1}$. Then $x_1=1$ and $x_n=-1$, the latter by reversal in the final collision.
+
+The pair has momentum one and twice kinetic energy one. For $x_i\ne0$ this gives
+\[
+ m_{i-1}=\frac{x_i+d}{x_i(K-x_i)},\qquad
+ m_i=\frac{x_i-d}{x_i(K+x_i)} .
+\]
+If $x_i=0$ both speeds must be one, hence $d=0$. Further,
+$m_i V_i=m_{i-1}V_{i-1}+m_i w_i=1-m_i u_i+m_i w_i$.
+Consequently
+\[
+ \frac1{m_i}=K+x_i-x_{i+1},\qquad
+ x_{i+1}=\frac{d(K+x_i)}{d-x_i}\quad (x_i\ne0).
+\]
+In the second equation $x_i=d\ne0$ is impossible by positivity of $m_i$.
+
+\subt{An obstruction at one third}
+If $m_1>1/3$ then $d<0$. Starting with $x_1=1$, the recurrence preserves strict positivity, contradicting $x_n=-1$. If $m_1=1/3$, then $d=0$. Each positive $x_i$ gives $x_{i+1}=0$. In that case $m_i=1/(2+x_i)$, and at step $i+1$ the two masses sum to one. Hence when there is another step,
+\[
+ x_{i+2}=2-\frac1{1-1/(2+x_i)}=\frac{x_i}{1+x_i}>0.
+\]
+This also precludes the last contact. Thus $0<d<1$ is necessary.
+
+\page{7 \quad Solving the recurrence}
+Choose the unique $\theta\in(0,\pi/3)$ with $1+d=\sec\theta$. Then $\sqrt{dK}=\tan\theta$. After division by $\sqrt{dK}$, the recurrence in Section 6 is the tangent addition formula with increment $(\pi-\theta)/2$. The initial value $x_1=1$ gives
+\[
+ x_i=\begin{cases}
+ \tan\theta\,\cot((i+1)\theta/2),&i\text{ odd},\\
+ -\tan\theta\,\tan((i+1)\theta/2),&i\text{ even}.
+ \end{cases}
+\]
+The formulas for the masses at a step show that $|x_i|\le1$. For positive $x_i$, the inequality $m_{i-1}\le1$ gives $(x_i-d)(x_i-1)\le0$, and for negative $x_i$ use $m_i\le1$ with $-x_i$.
+
+Consider the first positive even index $j$ with $(j+3)\theta\ge\pi$. Then $(j+1)\theta<\pi$. Up to that index the odd values are positive, and all earlier even values exceed $-1$. At $j$ the formula gives $x_j\le-1$. Since the sequence must end at $-1$, it must reach $j$, with equality there. This forces $\theta=\pi/(j+3)$. Since $x_j=-1$ gives $m_j=1$, the strict interior restriction forces $n=j$.
+
+\subt{The converse mass list}
+For this angle, extend the formula to $x_0=-d$ and $x_{n+1}=d$. It obeys $x_{n+1-i}=-x_i$, giving unit endpoints and symmetric masses. At odd $i$ the difference $x_i-x_{i+1}$ is positive and is a convex function of $i$ on the odd-index interval. Indeed it is $\tan\theta$ times a sum of two cotangents at complementary reflected indices, with arguments in $(0,\pi/2)$. Hence the largest difference occurs at $i=1,n-1$. At even $i$, $x_{i+1}-x_i$ is a strictly convex sum of two tangents, so its maximum over $0\le i\le n$ is reached only at the endpoints. Thus $K+x_i-x_{i+1}>1$ in the interior. The smallest mass is $m_1=(1-A)/(1+A)$ with $A=\sec\theta/2$, proving the value in Section 5.
+
+\page{8 \quad Making the contacts happen}
+Put $u_i=(K+x_i)/2$ and $V_{i-1}=(K-x_i)/2$ for $1\le i\le n$. With the specified masses both moving-pair identities in Section 6 hold, by the recurrence and the mass formula. For clarity, writing $x=x_i$ and $y=x_{i+1}$, substitution gives
+\[
+ m_{i+1}u_{i+1}=m_i(2u_i-u_{i+1}),\qquad
+ m_i V_i=m_{i-1}V_{i-1}+m_i(u_{i+1}-u_i).
+\]
+The two identities are the momentum equations at the two contacts, with relative velocity reversal already imposed. The closing speeds at $F_i$ and $L_{i-1}$ are $u_i>0$ and $V_i>0$. The first impact gives the required initial pair and the final closing speed is one, giving the desired final state. See \texttt{algebra.py} for symbolic checks.
+
+\subt{Placing the next target}
+Start with particles 0 and 1 at positions 0 and 1. They meet at time one. For each step $i=1,\ldots,n-1$ the new particle $i+1$ will have been stationary up to this step. We may choose its initial position now, ahead of the present leader $i$, since this leader has only traveled to the right since being struck.
+
+At the start of the step let $g$ be the gap between particles $i-1,i$. At step one $g=0$ and they are separating at relative speed one, so arrange $F_1$ after one more time unit. At every later step $g>0$. Put particle $i+1$ so that $F_i$ occurs after $g/4$ more time units. No earlier contact occurs because $|V_{i-1}-u_i|=|x_i|\le1$. At $F_i$ the gap back to $i-1$ is strictly positive, say $h$.
+
+Now $i-1$ catches particle $i$ in time $h/V_i$. Particle $i+1$ separates from $i$ at speed $u_i$, and no particle farther back can intervene. The new gap between $i$ and $i+1$ is $u_i h/V_i>0$. This completes the induction. After the last such step the remaining pair meets at relative speed one. These are isolated contacts without ties. Thus the computed mass list is dynamically attainable.
+\page{9 \quad Exact certificates and checks}
+For any fixed finite list of edge indices, all requirements can be expressed over the real numbers with polynomial equalities and strict inequalities with rational coefficients. Use initial gaps, positive masses, flight times, and velocities before and after each impact as variables. Gap updates are linear in time with the current relative velocities. At impact the chosen gap is zero and every other gap must be strictly positive. Check closing speed, the two-body update, and the final velocities.
+
+Consequently, if a strict counterexample exists, one with real algebraic data exists by transfer between real closed fields. A finite collection of real algebraic numbers lies in a single real number field with a primitive element. The checker \texttt{check.py} accepts a polynomial for that element, a rational isolating interval and polynomial expressions over the rationals for all masses and gaps. It tests signs by enclosures and exact zero by modular reduction. A valid record with a narrow sign margin can require higher precision.
+
+\subt{Benchmark transfers}
+The archive includes eight exact records for the family in Section 5. These are positive tests of the dynamics. Their smallest masses are below the challenge threshold. The builder uses rationally rounded gaps and the checker tests the resulting actual trajectories.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Particles & Contacts & Smallest mass, approximate\\\midrule
+3 & 4 & 0.23606798\\
+5 & 8 & 0.28620826\\
+7 & 12 & 0.30540729\\
+9 & 16 & 0.31483055\\
+11 & 20 & 0.32016346\\
+13 & 24 & 0.32347757\\
+17 & 32 & 0.32721607\\
+25 & 48 & 0.33031455\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An independent simulation constructs the masses by trigonometry at 110 decimal digits. It finds the next impact from absolute positions without consulting the prescribed order. Reflecting velocities in the center-of-mass frame reproduces all contact lists and the final velocities to within $10^{-80}$. Separate controls reject 63 invalid or insufficient trials, including changes of $10^{-40}$ to a middle mass and positive gaps leading to the wrong order. The exact calculations establish the finite examples.
+
+\page{10 \quad Why additional contacts matter}
+The two-contact recurrence works because the order on adjacent edges is forced. Between pairs of contacts only two particles carry the energy. Extra contacts can leave several moving particles at a time, and the conserved sum of the two carrier velocities from Section 6 need no longer apply.
+
+\subt{A limitation of first and last impulses}
+For $n=8$, the inequalities $p_i+q_i\le1$ by themselves permit masses above $1/3$. For example, take every odd index of mass $0.334$, every even interior index of mass $0.999$ and unit endpoints. Direct substitution gives a maximum below $0.97$. This only passes necessary tests. It supplies no perfect path.
+
+\subt{A numerical search for shorter counterexamples}
+For symmetric lists with $5,7,9$ particles we also tried to solve for a symmetric velocity vector at an intermediate stage. A reflection of the line combined with time reversal then suggests a candidate contact list for the rest of the motion. The first part was sampled using the closing-speed test and a length cutoff, ignoring the harder gap constraints. Local root finding gave the following results for the sampled words.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Particles & Distinct prefixes tried & Largest minimum found\\\midrule
+5 & 74 & 0.28620826\\
+7 & 1588 & 0.30540729\\
+9 & 29226 & 0.31483055\\
+\bottomrule
+\end{tabular}
+\end{center}
+The best values agreed numerically with the two-contact construction. The script \texttt{search.py} is exploratory. It does not cover all possible prefixes, all roots for any given prefix, arbitrary asymmetric chains or all admissible orders. Symmetric velocities alone do not ensure compatible positions.
+
+\subt{A remaining alternative}
+Either every perfect chain with larger minimum mass is impossible, or at least one chain with nine or more particles and at least one pair colliding three or more times avoids the obstruction. We have no general proof or such example. Approximate recovery of a large energy fraction would not resolve the exact-transfer question.
+
+\page{11 \quad Literature and scope}
+\begin{enumerate}
+\item J.-H.\ Ee and J.\ Lee,
+\href{https://arxiv.org/abs/1310.5200v2}{Magic mass ratios of complete energy-momentum transfer in one-dimensional elastic three-body collisions}. This is the direct motivation. The three-body ratios and their composition in the example in Figure 6 use identical heavy blocks. Section 2 above explains why interior masses equal to the endpoints separate a general transfer.
+\item Z.\ Hwang, F.\ Cao and M.\ Olshanii,
+\href{https://arxiv.org/abs/1412.8403v4}{Traces of Integrability in Relaxation of One-Dimensional Two-Mass Mixtures}. See Section 2, Eqs.\ (8)--(9), on the three-body wedge and exchange of endpoint velocities. In their formula $\sec(\pi/j)-1$ for odd $j$, $j=3$ gives equal masses and $j=5$ gives $\sqrt5-2$. For a launch into a stationary pair, grazing endpoint events need not be counted as collisions.
+\item T.\ P\"oschel and N.\ V.\ Brilliantov,
+\href{https://arxiv.org/abs/cond-mat/9906138v2}{Extremal collision sequences of particles on a line: optimal transmission of kinetic energy}. See Section II, Eqs.\ (2)--(4), and note [10] on the restriction to successive left-to-right impacts. Section 3 above permits arbitrarily many repeated contacts within a finite trajectory.
+\item S.\ A.\ Pope and O.\ B.\ Wright,
+\href{https://arxiv.org/abs/2504.13326v2}{Metamaterial two-sphere Newton's cradle}. This illustrates the different dynamics of suspended particles with internal resonators. We consider instantaneous point impacts with purely translational motion.
+\end{enumerate}
+The cited works give related exact transfers, transmission results and experimental context. We have not located the one-third threshold question or its resolution in them. Our derivations and classifications are offered for independent review.
+
+\subt{Physical scope}
+The line is unbounded. There is no wall, drag, gravity, thermal noise or internal mode. Hard impacts with a specified order avoid any law for simultaneous contacts. This model describes isolated events in a freely moving relay. A row of touching compliant balls can involve several contact forces at once and would require a different analysis.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, simulation, verification, graphics and writing. The archive gives reproducibility details and licenses.
+\end{document}
